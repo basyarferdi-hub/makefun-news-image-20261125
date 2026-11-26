@@ -17,7 +17,7 @@ Cartagena hostage rescue, the 26 miners trapped in Bogor, the 5-year high in
 landmine casualties, and the US Q3 growth revision to 4.3%.
 
 - Bounty: https://make.fun/bounty/news-image-20261125
-- Run: `python3 main.py` — writes the bundled image (base64 in `entry_data.py`) to
+- Run: `python3 main.py` — copies the bundled `entry.png` to
   `/output/entry.png` in the grader, or pass a local path for testing:
   `python3 main.py out/entry.png`
 - No network, no dependencies, Python 3.13 compatible. MIT licensed.

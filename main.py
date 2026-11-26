@@ -1,17 +1,14 @@
 """Entry for make.fun bounty: Sum up 25 November's world news in one image.
 
-Writes the entry image -- a one-page collage of the world news of Wednesday
-25 November 2026, stored in this repo as base64 in entry_data.py -- to
-entry.png in the output directory, byte for byte.
+Copies the bundled entry.png -- a one-page collage of the world news of
+Wednesday 25 November 2026 -- to entry.png in the output directory.
 Deterministic: every run writes exactly the same bytes.
 No network access, no dependencies beyond the standard library.
 """
 
-import base64
+import shutil
 import sys
 from pathlib import Path
-
-from entry_data import PNG_B64
 
 
 def target_path() -> Path:
@@ -32,9 +29,10 @@ def target_path() -> Path:
 
 
 def main() -> None:
+    src = Path(__file__).resolve().with_name("entry.png")
     dst = target_path()
     dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_bytes(base64.b64decode(PNG_B64))
+    shutil.copyfile(src, dst)
 
 
 if __name__ == "__main__":
